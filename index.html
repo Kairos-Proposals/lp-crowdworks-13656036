@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos Proposal — インバウンド向けカメラマンマッチングアプリ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#141f33;
+    --navy2:#1f3350;
+    --gold:#d4a857;
+    --shutter:#e8533e;
+    --cream:#f5f0e6;
+    --mist:#8a95a5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.font-head{
+    font-family:'Space Grotesk',sans-serif;
+  }
+  a{text-decoration:none;}
+
+  /* ============ FILM STRIP ============ */
+  .film-strip{
+    height:22px;
+    background-image: radial-gradient(circle at 11px 11px, var(--cream) 4px, transparent 4.2px);
+    background-size:24px 24px;
+    background-repeat:repeat-x;
+    background-color:var(--navy);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 20% 20%, #203657 0%, var(--navy) 55%, #0e1526 100%);
+    color:var(--cream);
+    padding:70px 24px 90px;
+    overflow:hidden;
+  }
+  .viewfinder-corner{
+    position:absolute;
+    width:34px;height:34px;
+    border:2px solid rgba(212,168,87,0.55);
+  }
+  .vc-tl{top:28px;left:28px;border-right:none;border-bottom:none;}
+  .vc-tr{top:28px;right:28px;border-left:none;border-bottom:none;}
+  .vc-bl{bottom:28px;left:28px;border-right:none;border-top:none;}
+  .vc-br{bottom:28px;right:28px;border-left:none;border-top:none;}
+
+  .hero-inner{
+    max-width:980px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  .tag{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:.18em;
+    padding:7px 18px;
+    border:1px solid var(--gold);
+    border-radius:30px;
+    color:var(--gold);
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(28px,4.6vw,52px);
+    font-weight:700;
+    line-height:1.45;
+    margin-bottom:22px;
+    letter-spacing:.01em;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero .lead{
+    font-size:15px;
+    color:#c8d0dd;
+    max-width:600px;
+    margin:0 auto 46px;
+  }
+
+  /* ============ APERTURE GRAPHIC ============ */
+  .aperture-wrap{
+    display:flex;
+    justify-content:center;
+    margin:10px auto 46px;
+  }
+  .aperture{
+    width:210px;height:210px;
+    border-radius:50%;
+    background:repeating-conic-gradient(from 0deg, var(--gold) 0deg 14deg, var(--shutter) 14deg 26deg, #3a2c1d 26deg 30deg);
+    position:relative;
+    animation:spin 26s linear infinite;
+    box-shadow:0 0 60px rgba(212,168,87,0.25);
+  }
+  .aperture::before{
+    content:'';
+    position:absolute;inset:26px;
+    border-radius:50%;
+    background:var(--navy);
+  }
+  .aperture::after{
+    content:'';
+    position:absolute;inset:48px;
+    border-radius:50%;
+    background:var(--navy2);
+    border:2px solid rgba(212,168,87,.6);
+  }
+  .aperture-label{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--cream);
+    z-index:3;
+    text-align:center;
+    line-height:1.5;
+  }
+  @keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+
+  .lang-badges{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+  .lang-badges span{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    padding:6px 16px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.18);
+    color:var(--cream);
+    letter-spacing:.05em;
+  }
+
+  /* ============ SECTION GENERAL ============ */
+  section{
+    padding:90px 24px;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  .section-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--shutter);
+    margin-bottom:14px;
+    display:block;
+  }
+  h2.section-title{
+    font-size:clamp(22px,3.2vw,32px);
+    font-weight:700;
+    margin-bottom:40px;
+    color:var(--navy);
+  }
+
+  /* ============ UNDERSTANDING ============ */
+  .understand{
+    background:var(--navy2);
+    color:var(--cream);
+    position:relative;
+  }
+  .understand .section-label{color:var(--gold);}
+  .understand h2{color:var(--cream);}
+  .cards-note{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .note-card{
+    background:rgba(255,255,255,0.045);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:4px;
+    padding:28px 24px;
+    position:relative;
+  }
+  .note-card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    color:var(--gold);
+    margin-bottom:14px;
+    display:block;
+  }
+  .note-card p{
+    font-size:14.5px;
+    color:#d6dce5;
+  }
+  .note-card strong{
+    display:block;
+    font-size:16px;
+    margin-bottom:10px;
+    color:var(--cream);
+  }
+
+  /* ============ VALUE CARDS ============ */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .value-card{
+    background:#fff;
+    border:1px solid #e3dccb;
+    border-left:4px solid var(--gold);
+    border-radius:4px;
+    padding:30px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(20,31,51,0.08);
+  }
+  .value-card .icon{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:conic-gradient(var(--gold),var(--shutter),var(--gold));
+    margin-bottom:18px;
+    position:relative;
+  }
+  .value-card .icon::after{
+    content:'';
+    position:absolute;inset:6px;
+    border-radius:50%;
+    background:#fff;
+  }
+  .value-card h3{
+    font-size:18px;
+    margin-bottom:10px;
+    color:var(--navy);
+  }
+  .value-card p{
+    font-size:14.5px;
+    color:#51586a;
+  }
+
+  /* ============ FLOW / TIMELINE ============ */
+  .flow{
+    background:var(--cream);
+    position:relative;
+  }
+  .timeline{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .t-step{
+    display:flex;
+    gap:26px;
+    padding:26px 0;
+    border-bottom:1px dashed #cfc5ad;
+  }
+  .t-step:last-child{border-bottom:none;}
+  .t-circle{
+    flex:none;
+    width:54px;height:54px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--gold);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    position:relative;
+  }
+  .t-circle::before{
+    content:'';
+    position:absolute;inset:-6px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    opacity:.5;
+  }
+  .t-content h3{
+    font-size:17px;
+    margin-bottom:6px;
+    color:var(--navy);
+  }
+  .t-content p{
+    font-size:14px;
+    color:#5a6274;
+  }
+  .t-content .period{
+    display:inline-block;
+    margin-top:8px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--shutter);
+  }
+
+  /* ============ CLOSING ============ */
+  .closing{
+    background:linear-gradient(135deg, #0e1526, var(--navy) 60%, #22304c);
+    color:var(--cream);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:'';
+    position:absolute;
+    width:500px;height:500px;
+    border-radius:50%;
+    border:1px dashed rgba(212,168,87,.25);
+    top:-180px;left:50%;
+    transform:translateX(-50%);
+  }
+  .closing h2{
+    font-size:clamp(22px,3.6vw,34px);
+    margin-bottom:18px;
+    font-weight:700;
+    position:relative;z-index:2;
+  }
+  .closing p{
+    color:#c7cedb;
+    max-width:560px;
+    margin:0 auto 38px;
+    font-size:14.5px;
+    position:relative;z-index:2;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--shutter);
+    color:#fff;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:.04em;
+    padding:16px 42px;
+    border-radius:40px;
+    font-size:15px;
+    position:relative;z-index:2;
+    box-shadow:0 10px 30px rgba(232,83,62,0.35);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .sign{
+    margin-top:50px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--gold);
+    position:relative;z-index:2;
+  }
+
+  footer{
+    background:var(--navy);
+    color:var(--mist);
+    text-align:center;
+    font-size:12px;
+    padding:26px;
+    letter-spacing:.05em;
+  }
+
+  @media (max-width:768px){
+    .cards-note{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    section{padding:64px 20px;}
+    .hero{padding:50px 18px 70px;}
+    .aperture{width:170px;height:170px;}
+    .aperture::before{inset:20px;}
+    .aperture::after{inset:38px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="film-strip"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="viewfinder-corner vc-tl"></div>
+  <div class="viewfinder-corner vc-tr"></div>
+  <div class="viewfinder-corner vc-bl"></div>
+  <div class="viewfinder-corner vc-br"></div>
+
+  <div class="hero-inner">
+    <span class="tag">KAIROS PROPOSAL FOR aven1234</span>
+    <h1>世界中の「撮ってほしい」を、<br>現地のレンズに<span>マッチングする。</span></h1>
+    <p class="lead">
+      旅先のシャッターチャンスは、一瞬しか訪れません。
+      インバウンドの旅行者と現地カメラマンを、言語の壁を越えてつなぐ――
+      Go・Uberのようなマッチング体験を、小さく確実に形にするご提案です。
+    </p>
+
+    <div class="aperture-wrap">
+      <div class="aperture">
+        <div class="aperture-label">SHUTTER<br>MATCH</div>
+      </div>
+    </div>
+
+    <div class="lang-badges">
+      <span>English</span>
+      <span>中文</span>
+      <span>日本語</span>
+    </div>
+  </div>
+</header>
+
+<div class="film-strip"></div>
+
+<!-- ============ UNDERSTANDING ============ -->
+<section class="understand">
+  <div class="wrap">
+    <span class="section-label">01 — UNDERSTANDING</span>
+    <h2 class="section-title">このご依頼、私たちはこう読み解きました。</h2>
+    <div class="cards-note">
+      <div class="note-card">
+        <span class="num">POINT 1</span>
+        <strong>10万円はゴールではなく、入口。</strong>
+        <p>フル機能の開発ではなく、「ハマるかどうか」を検証するテストマーケ版が必要。無駄な機能を削ぎ落とした、身軽な一本目を設計します。</p>
+      </div>
+      <div class="note-card">
+        <span class="num">POINT 2</span>
+        <strong>体験の一直線を切らさない。</strong>
+        <p>選択→マッチング→決済→合流→納品。この流れが一度でも途切れると信頼を失う領域です。最小構成でも「つながる」実感を優先します。</p>
+      </div>
+      <div class="note-card">
+        <span class="num">POINT 3</span>
+        <strong>3言語対応は体裁ではなく核心。</strong>
+        <p>英語・中国語・日本語が自然に並ぶUIは、インバウンド観光客が迷わず使える設計そのもの。後付けではなく最初から組み込みます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE ============ -->
+<section class="value">
+  <div class="wrap">
+    <span class="section-label" style="color:var(--shutter);">02 — WHAT KAIROS BRINGS</span>
+    <h2 class="section-title">Kairosが提供できる価値</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="icon"></div>
+        <h3>マッチング基盤の開発経験</h3>
+        <p>需要と供給（旅行者とカメラマン）をリアルタイムに結びつける仕組みは、設計の勘所が明確なチームだからこそ、短期間でも破綻しない構造を作れます。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon"></div>
+        <h3>必要十分なMVP設計</h3>
+        <p>マッチング・メッセージ・決済・納品通知を、過不足なく一体化。予算内で「検証に足る体験」を成立させることを最優先に設計します。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon"></div>
+        <h3>多言語UI/UXへの対応</h3>
+        <p>英語・中国語・日本語の文言設計、入力フォームの多言語対応、文字長の違いによるレイアウト崩れまで想定した画面づくりを行います。</p>
+      </div>
+      <div class="value-card">
+        <div class="icon"></div>
+        <h3>次フェーズを見据えた拡張性</h3>
+        <p>「ハマれば本格開発」という前提を汲み、テスト版のコードとデータ構造が、将来の本格アプリへ無理なく引き継げる形で設計します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="flow">
+  <div class="wrap">
+    <span class="section-label">03 — HOW WE WORK</span>
+    <h2 class="section-title">進め方・スケジュールイメージ</h2>
+    <div class="timeline">
+      <div class="t-step">
+        <div class="t-circle">01</div>
+        <div class="t-content">
+          <h3>ヒアリング・資料確認</h3>
+          <p>ご用意いただいている資料をもとに、カメラマン選択〜納品までの必須フローを確定します。</p>
+          <span class="period">約3〜5日</span>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-circle">02</div>
+        <div class="t-content">
+          <h3>MVP設計・画面構成</h3>
+          <p>マッチング・メッセージ・決済・納品通知の最小構成を設計し、3言語UIの骨格を作ります。</p>
+          <span class="period">約1週間</span>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-circle">03</div>
+        <div class="t-content">
+          <h3>開発・実装</h3>
+          <p>決済連携・メッセージ機能・納品先メール通知までを一気通貫で実装します。</p>
+          <span class="period">約2〜3週間</span>
+        </div>
+      </div>
+      <div class="t-step">
+        <div class="t-circle">04</div>
+        <div class="t-content">
+          <h3>テスト・引き渡し</h3>
+          <p>実際の利用フローを通しで検証し、テストマーケティングに耐える状態でお渡しします。</p>
+          <span class="period">約3〜5日</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <h2>まずは、一枚のシャッターから。</h2>
+  <p>
+    小さく始めて、確かな手応えを掴む。そのための一本を、一緒に組み立てさせてください。
+    自己紹介・実績・マッチング開発のご相談、お気軽にお声がけください。
+  </p>
+  <a href="#" class="cta-btn">Kairosに相談する</a>
+  <div class="sign">KAIROS — WEB &amp; SYSTEM DEVELOPMENT TEAM</div>
+</section>
+
+<footer>
+  © Kairos. Proposal for aven1234 — Inbound Photographer Matching App
+</footer>
+
+</body>
+</html>
